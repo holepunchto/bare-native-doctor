@@ -7,7 +7,7 @@
   <key>CFBundleIdentifier</key>
   <string>${identifier}</string>
   <key>CFBundleVersion</key>
-  <string>${version}</string>
+  <string>${process.env.BUILD_NUMBER || version}</string>
   <key>CFBundleShortVersionString</key>
   <string>${version}</string>
   <key>CFBundleExecutable</key>

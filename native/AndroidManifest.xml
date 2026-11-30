@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="${versionCode}" android:versionName="${version}" package="${identifier}">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="${process.env.BUILD_NUMBER || versionCode}" android:versionName="${version}" package="${identifier}">
   <uses-sdk android:minSdkVersion="${minimumVersion}" android:targetSdkVersion="${targetVersion}" />
 
   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
