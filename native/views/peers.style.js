@@ -1,4 +1,4 @@
-const { StyleSheet } = require('bare-native')
+const { StyleSheet } = require('bark')
 const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({

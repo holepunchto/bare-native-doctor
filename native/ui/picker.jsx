@@ -1,0 +1,37 @@
+const { useState } = require('react')
+const { Pressable, ScrollView, Text, View } = require('bark')
+const styles = require('./picker.style')
+
+module.exports = function Picker({ items, value, onChange }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <View style={styles.picker}>
+      <Pressable style={styles.trigger} onPress={() => setOpen(!open)}>
+        <Text style={styles.label}>{value.name}</Text>
+        <Text style={styles.caret}>{open ? '^' : 'v'}</Text>
+      </Pressable>
+
+      {open ? (
+        <ScrollView style={styles.menu} contentStyle={styles.menuContent}>
+          {items.map((item) => (
+            <Pressable
+              key={item.name}
+              style={[styles.item, item === value && styles.itemSelected]}
+              onPress={() => select(item)}
+            >
+              <Text style={[styles.itemLabel, item === value && styles.itemLabelSelected]}>
+                {item.name}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      ) : null}
+    </View>
+  )
+
+  function select(item) {
+    onChange(item)
+    setOpen(false)
+  }
+}
