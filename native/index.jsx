@@ -1,9 +1,10 @@
-const { Window } = require('bare-native')
-const mainView = require('./main-view')
+const { render, Window } = require('bark')
+const App = require('./app')
 
 const modules = [require('./modules/os'), require('./modules/bluetooth')]
 
 const window = new Window(420, 760)
 
-window.content(mainView(modules))
+render(<App modules={modules} />, window, { module })
+
 window.show()

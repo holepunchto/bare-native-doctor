@@ -26,8 +26,6 @@ function scan(log) {
 
   const seen = new Map()
 
-  log.mount(peers.view)
-
   central.on('stateChange', (state) => {
     log(`state ${state}`)
     if (state === 'poweredOn') start()
@@ -93,10 +91,13 @@ function scan(log) {
 
   start()
 
-  return () => {
-    if (channel) channel.end()
-    central.stopScan()
-    central.destroy()
+  return {
+    stop: () => {
+      if (channel) channel.end()
+      central.stopScan()
+      central.destroy()
+    },
+    ui: peers.ui
   }
 
   function connect(id) {
@@ -178,9 +179,11 @@ function advertise(log) {
 
   start()
 
-  return () => {
-    server.stopAdvertising()
-    server.destroy()
+  return {
+    stop: () => {
+      server.stopAdvertising()
+      server.destroy()
+    }
   }
 
   function start() {
