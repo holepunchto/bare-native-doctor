@@ -1,4 +1,4 @@
-# 🩺 Bare Mobile Doctor!
+# Bare Native Doctor!
 
 The Bare doctor application for mobile.
 
@@ -58,10 +58,10 @@ open ios/BareMobileDoctor.xcworkspace
 In Xcode:
 
 1. Select the `BareMobileDoctor` scheme in the toolbar
-2. Set the build configuration to **Release** (Edit Scheme → Run → Info → Build Configuration)
+2. Set the build configuration to **Release** (Edit Scheme -> Run -> Info -> Build Configuration)
 3. Under Signing & Capabilities, select your development team and provisioning profile
 4. Select your physical device as the run destination
-5. Build and run (⌘R)
+5. Build and run (Cmd+R)
 
 ### Android
 
