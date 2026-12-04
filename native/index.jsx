@@ -1,5 +1,5 @@
 const { render, Window } = require('bark')
-const App = require('./app')
+const App = require('./app.jsx')
 
 const modules = [require('./modules/os'), require('./modules/bluetooth')]
 

@@ -1,11 +1,11 @@
 const { useMemo, useState } = require('react')
 const { View } = require('bark')
-const Button = require('./ui/button')
-const Header = require('./ui/header')
-const Logs = require('./ui/logs')
-const Options = require('./ui/options')
-const Picker = require('./ui/picker')
-const Stats = require('./ui/stats')
+const Button = require('./ui/button.jsx')
+const Header = require('./ui/header.jsx')
+const Logs = require('./ui/logs.jsx')
+const Options = require('./ui/options.jsx')
+const Picker = require('./ui/picker.jsx')
+const Stats = require('./ui/stats.jsx')
 const styles = require('./app.style')
 
 const LINES = 200
