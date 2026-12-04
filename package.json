@@ -93,7 +93,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.10",
-    "bare-device": "^0.1.11",
+    "bare-device": "^0.1.14",
     "bare-link": "^4.0.1",
     "bare-native": "^0.3.8",
     "bare-pack": "^2.2.4",
