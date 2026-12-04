@@ -14,7 +14,10 @@ module.exports = ({ platform }) => {
     identifier: process.env.IDENTIFIER || 'to.holepunch.bare.native.doctor.dev',
     entry: 'native/index.jsx',
     runtime: 'bare-native/runtime',
-    build: platform === 'ios' ? iosBuild() : platform === 'android' ? androidBuild() : {}
+    // Internal JSX requires are explicit, so each module reads like JavaScript.
+    build: {
+      ...(platform === 'ios' ? iosBuild() : platform === 'android' ? androidBuild() : {})
+    }
   }
 }
 
