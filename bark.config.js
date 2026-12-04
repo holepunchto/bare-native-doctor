@@ -1,41 +1,35 @@
 const { execFileSync } = require('child_process')
 const { createHash } = require('crypto')
 const { existsSync, readFileSync } = require('fs')
+const path = require('path')
 
 const PROFILE = 'ios.mobileprovision'
 const KEYSTORE = 'keystore.jks'
 
-const apple = host().startsWith('ios')
-
-process.env.BUILD_NUMBER = readFileSync('native/build-number', 'utf8').trim()
-
-module.exports = {
-  name: 'Bare Doctor',
-  identifier: process.env.IDENTIFIER || 'to.holepunch.bare.native.doctor.dev',
-  runtime: 'bare-native/runtime',
-  infoPlist: 'native/Info.plist',
-  androidManifest: 'native/AndroidManifest.xml',
-  ...(apple ? signWithProfile() : signWithKeystore())
-}
-
-function host() {
-  const index = process.argv.indexOf('--host')
-
-  return index === -1 ? '' : process.argv[index + 1]
-}
-
-function signWithKeystore() {
-  if (!existsSync(KEYSTORE)) return {}
+module.exports = ({ platform }) => {
+  process.env.BUILD_NUMBER = readFileSync(root('native/build-number'), 'utf8').trim()
 
   return {
-    sign: true,
-    keystore: KEYSTORE,
-    keystoreKey: process.env.KEYSTORE_KEY,
-    keystorePassword: `pass:${process.env.KEYSTORE_PASSWORD}`
+    name: 'Bare Doctor',
+    identifier: process.env.IDENTIFIER || 'to.holepunch.bare.native.doctor.dev',
+    entry: 'native/index.jsx',
+    runtime: 'bare-native/runtime',
+    build: platform === 'ios' ? iosBuild() : platform === 'android' ? androidBuild() : {}
   }
 }
 
-function signWithProfile() {
+function root(file) {
+  return path.join(__dirname, file)
+}
+
+function iosBuild() {
+  return {
+    infoPlist: root('native/Info.plist'),
+    ...profileSigning()
+  }
+}
+
+function profileSigning() {
   if (!existsSync(PROFILE)) return {}
 
   const profile = execFileSync('security', ['cms', '-D', '-i', PROFILE])
@@ -45,10 +39,30 @@ function signWithProfile() {
   if (identifier === '*') throw new Error('Identifier required')
 
   return {
-    identifier,
     sign: true,
-    identity: signingIdentity(profile),
+    identifier,
+    applicationIdentity: signingIdentity(profile),
     provisioningProfile: PROFILE
+  }
+}
+
+function androidBuild() {
+  return {
+    manifest: root('native/AndroidManifest.xml'),
+    ...keystoreSigning()
+  }
+}
+
+function keystoreSigning() {
+  if (!existsSync(root(KEYSTORE))) return {}
+
+  if (process.env.KEYSTORE_PASSWORD === undefined) throw new Error('KEYSTORE_PASSWORD required')
+
+  return {
+    sign: true,
+    keystore: root(KEYSTORE),
+    keystoreKey: process.env.KEYSTORE_KEY,
+    keystorePassword: process.env.KEYSTORE_PASSWORD
   }
 }
 

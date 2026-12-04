@@ -20,13 +20,9 @@ jobs:
     steps:
       - uses: holepunchto/actions/node-base@v1
       - run: |
-          npx bare-build \
+          npx bark build \
             --host ${{ matrix.host }} \
-            --runtime bare-native/runtime \
-            --name "Bare Doctor" \
-            --identifier to.holepunch.bare.doctor \
-            --out build \
-            native/index.js
+            --out build
       - uses: holepunchto/actions/upload-artifact@v1
         with:
           name: bare-native-doctor-${{ matrix.host }}
@@ -38,17 +34,13 @@ jobs:
     steps:
       - uses: holepunchto/actions/node-base@v1
       - run: |
-          npx bare-build \
+          npx bark build \
             --host ios-arm64 \
-            --runtime bare-native/runtime \
-            --name "Bare Doctor" \
-            --identifier to.holepunch.bare.doctor \
-            --out build \
-            native/index.js
+            --out build
       - id: archive
         uses: holepunchto/actions/create-ios-package-archive@v1
         with:
-          path: build/Bare Doctor.app
+          path: build/ios/Bare Doctor.app
       - uses: holepunchto/actions/upload-artifact@v1
         with:
           name: bare-native-doctor-ios-arm64
