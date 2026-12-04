@@ -9,15 +9,24 @@ const KEYSTORE = 'keystore.jks'
 module.exports = ({ platform }) => {
   process.env.BUILD_NUMBER = readFileSync(root('native/build-number'), 'utf8').trim()
 
+  let profile = null
+
+  if (platform === 'ios' && existsSync(PROFILE)) {
+    profile = execFileSync('security', ['cms', '-D', '-i', PROFILE])
+  }
+
   return {
     name: 'Bare Doctor',
-    identifier: process.env.IDENTIFIER || 'to.holepunch.bare.native.doctor.dev',
+    // The profile decides the bundle identifier, as its entitlements are what
+    // the device accepts.
+    identifier:
+      (profile !== null ? profileIdentifier(profile) : null) ||
+      process.env.IDENTIFIER ||
+      'to.holepunch.bare.native.doctor.dev',
     entry: 'native/index.jsx',
     runtime: 'bare-native/runtime',
     // Internal JSX requires are explicit, so each module reads like JavaScript.
-    build: {
-      ...(platform === 'ios' ? iosBuild() : platform === 'android' ? androidBuild() : {})
-    }
+    build: platform === 'ios' ? iosBuild(profile) : platform === 'android' ? androidBuild() : {}
   }
 }
 
@@ -25,28 +34,26 @@ function root(file) {
   return path.join(__dirname, file)
 }
 
-function iosBuild() {
+function iosBuild(profile) {
   return {
     infoPlist: root('native/Info.plist'),
-    ...profileSigning()
+    ...(profile === null
+      ? {}
+      : {
+          sign: true,
+          applicationIdentity: signingIdentity(profile),
+          provisioningProfile: PROFILE
+        })
   }
 }
 
-function profileSigning() {
-  if (!existsSync(PROFILE)) return {}
-
-  const profile = execFileSync('security', ['cms', '-D', '-i', PROFILE])
+function profileIdentifier(profile) {
   const team = plist(profile, 'ApplicationIdentifierPrefix.0')
   const identifier = plist(profile, 'Entitlements.application-identifier').slice(team.length + 1)
 
   if (identifier === '*') throw new Error('Identifier required')
 
-  return {
-    sign: true,
-    identifier,
-    applicationIdentity: signingIdentity(profile),
-    provisioningProfile: PROFILE
-  }
+  return identifier
 }
 
 function androidBuild() {
