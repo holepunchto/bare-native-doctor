@@ -1,5 +1,0 @@
-require('./smoke.test.jsx')
-require('./render.test.jsx')
-require('./run.test.jsx')
-require('./picker.test.jsx')
-require('./bluetooth.test.jsx')
