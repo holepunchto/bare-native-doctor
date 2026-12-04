@@ -1,5 +1,5 @@
 const { Central, Characteristic, Server, Service } = require('bare-bluetooth')
-const peersView = require('../views/peers')
+const peersView = require('../views/peers.jsx')
 
 const SERVICE_UUID = 'B4A3C8A7-0000-1000-8000-00805F9B34FB'
 const PSM_UUID = 'B4A3C8A7-0003-1000-8000-00805F9B34FB'
@@ -28,7 +28,13 @@ function scan(log) {
 
   central.on('stateChange', (state) => {
     log(`state ${state}`)
-    if (state === 'poweredOn') start()
+    if (state === 'poweredOn') {
+      try {
+        start()
+      } catch (err) {
+        log(`error ${err.message}`)
+      }
+    }
   })
 
   central.on('discover', (peer) => {
@@ -109,7 +115,12 @@ function scan(log) {
     central.stopScan()
 
     log(`connecting to ${peer.name || id}`)
-    central.connect(peer)
+
+    try {
+      central.connect(peer)
+    } catch (err) {
+      log(`error ${err.message}`)
+    }
   }
 
   function start() {
@@ -149,7 +160,11 @@ function advertise(log) {
 
   server.on('stateChange', (state) => {
     log(`state ${state}`)
-    start()
+    try {
+      start()
+    } catch (err) {
+      log(`error ${err.message}`)
+    }
   })
 
   server.on('serviceAdd', () => {
