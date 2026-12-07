@@ -50,8 +50,7 @@
           }
         }
       ],
-      "expo-video",
-      "./plugins/withPodsDeploymentTarget"
+      "expo-video"
     ]
   }
 }
