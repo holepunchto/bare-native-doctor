@@ -1,7 +1,7 @@
-import { existsSync } from 'fs'
+import { existsSync } from 'bare-fs'
 import { find } from 'bare-device'
 
-const [platform = 'android', file] = process.argv.slice(2)
+const [platform = 'android', file] = Bare.argv.slice(2)
 const hosts = {
   ios: 'out/ios/Bare Doctor.app',
   android: 'out/android/Bare Doctor.apk'
@@ -23,6 +23,4 @@ await device.install(artifact, { grant: true })
 
 const running = await device.launch(artifact, { activate: true, stdio: 'inherit' })
 
-const { code } = await running.exited
-
-process.exitCode = code ?? 0
+await running.exited
