@@ -1,5 +1,6 @@
 const { Central, Characteristic, Server, Service } = require('bare-bluetooth')
-const peersView = require('../views/peers.jsx')
+const FramedStream = require('framed-stream')
+const viewFactory = require('../views/bluetooth.jsx')
 
 const SERVICE_UUID = 'B4A3C8A7-0000-1000-8000-00805F9B34FB'
 const PSM_UUID = 'B4A3C8A7-0003-1000-8000-00805F9B34FB'
@@ -17,7 +18,12 @@ module.exports = {
 
 function scan(log) {
   const central = new Central()
-  const peers = peersView(connect)
+
+  let stream = null
+
+  const peers = viewFactory(connect, (text) => {
+    if (stream) stream.write(Buffer.from(text))
+  })
 
   let found = 0
   let adverts = 0
@@ -83,7 +89,8 @@ function scan(log) {
     peripheral.on('channelOpen', (opened) => {
       channel = opened
       log('channel open')
-      talk(log, opened, `hello from ${Bare.platform}`)
+      peers.show('chat')
+      stream = talk(log, opened, peers)
     })
 
     peripheral.discoverServices([SERVICE_UUID])
@@ -99,6 +106,7 @@ function scan(log) {
 
   return {
     stop: () => {
+      if (stream) stream.end()
       if (channel) channel.end()
       central.stopScan()
       central.destroy()
@@ -136,12 +144,14 @@ function same(a, b) {
   return String(a).toLowerCase().replaceAll('-', '') === String(b).toLowerCase().replaceAll('-', '')
 }
 
-function talk(log, channel, greeting) {
-  channel.on('data', (data) => log(`peer says ${Buffer.from(data).toString()}`))
-  channel.on('error', (err) => log(`channel error ${err.message}`))
-  channel.on('close', () => log('channel closed'))
+function talk(log, channel, view) {
+  const stream = new FramedStream(channel)
 
-  channel.write(Buffer.from(greeting))
+  stream.on('data', (data) => view.chat(Buffer.from(data).toString()))
+  stream.on('error', (err) => log(`channel error ${err.message}`))
+  stream.on('close', () => log('channel closed'))
+
+  return stream
 }
 
 function named(peer) {
@@ -153,6 +163,17 @@ function named(peer) {
 function advertise(log) {
   const server = new Server()
   const name = `Bare-${Bare.platform}`
+
+  let stream = null
+
+  const screen = viewFactory(
+    () => {},
+    (text) => {
+      if (stream) stream.write(Buffer.from(text))
+    }
+  )
+
+  screen.show('chat')
 
   let added = false
   let advertising = false
@@ -187,7 +208,7 @@ function advertise(log) {
 
   server.on('channelOpen', (channel) => {
     log('channel open')
-    talk(log, channel, `hello from ${Bare.platform}`)
+    stream = talk(log, channel, screen)
   })
 
   server.on('error', (err) => log(`error ${err.code || ''} ${err.message}`))
@@ -196,6 +217,7 @@ function advertise(log) {
 
   return {
     stop: () => {
+      if (stream) stream.end()
       server.stopAdvertising()
       server.destroy()
     }
