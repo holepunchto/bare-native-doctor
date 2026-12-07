@@ -18,6 +18,7 @@
     "build:android": "bark build --host android-arm64",
     "native:ios": "bark run --platform ios",
     "native:android": "bark run --platform android",
+    "native:install": "node scripts/native-install.mjs",
     "gen:udx": "npx bare-pack --out app/views/udx/udx.bundle.js bare/udx.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
     "gen:hyperdb": "npx bare-pack --out app/views/hyperdb/hyperdb.bundle.js bare/hyperdb/hyperdb.mjs --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
     "gen:ipc": "npx bare-pack --out app/views/ipc/ipc.bundle.js bare/ipc.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
