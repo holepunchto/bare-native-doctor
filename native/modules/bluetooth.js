@@ -220,7 +220,8 @@ function advertise(log) {
       if (stream) stream.end()
       server.stopAdvertising()
       server.destroy()
-    }
+    },
+    ui: screen.ui
   }
 
   function start() {
