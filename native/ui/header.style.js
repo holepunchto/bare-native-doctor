@@ -7,15 +7,20 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.md
+    paddingVertical: theme.gap.md,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border
   },
   title: {
     color: theme.text,
-    fontSize: 20,
-    fontWeight: '500'
+    fontSize: 22,
+    fontWeight: '600',
+    letterSpacing: -0.3
   },
   subtitle: {
     color: theme.muted,
-    fontSize: 13
+    fontSize: 12,
+    fontFamily: theme.mono,
+    letterSpacing: 0.2
   }
 })

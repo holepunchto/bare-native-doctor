@@ -6,20 +6,24 @@ module.exports = StyleSheet.create({
     flexDirection: 'row',
     gap: theme.gap.sm,
     paddingHorizontal: theme.pad.md,
-    paddingBottom: theme.gap.sm
+    paddingBottom: theme.gap.md
   },
   option: {
-    paddingHorizontal: theme.pad.sm,
-    paddingVertical: theme.gap.xs,
-    borderRadius: theme.radius,
-    backgroundColor: theme.surface
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 20,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   optionSelected: {
-    backgroundColor: theme.selected
+    backgroundColor: theme.selected,
+    borderColor: theme.accentDim
   },
   label: {
-    color: theme.muted,
-    fontSize: 14
+    color: theme.textDim,
+    fontSize: 13,
+    fontWeight: '500'
   },
   labelSelected: {
     color: theme.text

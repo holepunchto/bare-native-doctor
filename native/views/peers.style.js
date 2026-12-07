@@ -9,24 +9,27 @@ module.exports = StyleSheet.create({
   empty: {
     color: theme.muted,
     fontSize: 14,
-    paddingVertical: theme.gap.sm
+    textAlign: 'center',
+    paddingVertical: theme.gap.xl
   },
   peer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: theme.gap.md,
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: theme.gap.sm,
+    paddingVertical: 12,
     borderRadius: theme.radius,
-    backgroundColor: theme.card
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   name: {
     color: theme.text,
-    fontSize: 15
+    fontSize: 15,
+    fontWeight: '500'
   },
   rssi: {
-    color: theme.muted,
+    color: theme.textDim,
     fontFamily: theme.mono,
     fontSize: 13
   }

@@ -10,19 +10,21 @@ module.exports = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: theme.gap.md,
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: theme.gap.sm,
+    paddingVertical: 11,
     borderRadius: theme.radius,
-    backgroundColor: theme.card
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   key: {
-    color: theme.muted,
-    fontSize: 14
+    color: theme.textDim,
+    fontSize: 13
   },
   value: {
     color: theme.text,
     fontFamily: theme.mono,
-    fontSize: 15
+    fontSize: 14,
+    fontWeight: '500'
   }
 })

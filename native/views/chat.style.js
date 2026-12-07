@@ -3,55 +3,68 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   chat: {
-    flex: 1,
-    gap: theme.gap.sm
+    flex: 1
   },
   messages: {
     flex: 1
   },
   content: {
     gap: theme.gap.sm,
-    paddingVertical: theme.gap.sm
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.md
   },
   message: {
     alignSelf: 'flex-start',
-    maxWidth: '80%',
-    paddingHorizontal: theme.pad.sm,
-    paddingVertical: theme.gap.sm,
+    maxWidth: '78%',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     borderRadius: theme.radius,
-    backgroundColor: theme.card
+    borderBottomLeftRadius: theme.radiusSm,
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   mine: {
     alignSelf: 'flex-end',
-    backgroundColor: theme.accent
+    backgroundColor: theme.accentDim,
+    borderColor: theme.accentDim,
+    borderBottomLeftRadius: theme.radius,
+    borderBottomRightRadius: theme.radiusSm
   },
   text: {
     color: theme.text,
-    fontSize: 15
+    fontSize: 15,
+    lineHeight: 21
   },
   composer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.gap.sm
+    gap: theme.gap.sm,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.sm,
+    borderTopWidth: 1,
+    borderTopColor: theme.border
   },
   input: {
     flex: 1,
     color: theme.text,
     fontSize: 15,
-    paddingHorizontal: theme.pad.sm,
-    paddingVertical: theme.gap.sm,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
     borderRadius: theme.radius,
-    backgroundColor: theme.surface
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   send: {
-    paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.sm,
+    paddingHorizontal: 18,
+    paddingVertical: 11,
     borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   sendLabel: {
-    color: theme.text,
-    fontSize: 15,
-    fontWeight: '500'
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600'
   }
 })
