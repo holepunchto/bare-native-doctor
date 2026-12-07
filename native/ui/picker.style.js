@@ -29,7 +29,6 @@ module.exports = StyleSheet.create({
   },
   menu: {
     position: 'absolute',
-    top: 56,
     left: theme.pad.md,
     right: theme.pad.md,
     maxHeight: 280,
