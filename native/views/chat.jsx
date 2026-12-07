@@ -1,5 +1,5 @@
 const { useEffect, useLayoutEffect, useRef, useState } = require('react')
-const { Pressable, ScrollView, Text, TextInput, View } = require('bark')
+const { Pressable, ScrollView, Text, TextInput, View, Keyboard } = require('bark')
 const styles = require('./chat.style')
 
 module.exports = function chat(onSend) {
@@ -57,17 +57,20 @@ function Chat({ store }) {
   const send = () => {
     store.send(draft)
     setDraft('')
+    Keyboard.dismiss()
   }
 
   return (
-    <View style={styles.chat}>
-      <ScrollView ref={ref} style={styles.messages} contentStyle={styles.content}>
-        {messages.map((message) => (
-          <View key={message.id} style={[styles.message, message.mine && styles.mine]}>
-            <Text style={styles.text}>{message.text}</Text>
-          </View>
-        ))}
-      </ScrollView>
+    <View style={styles.chat} onPointerUp={() => Keyboard.dismiss()}>
+      <View style={styles.messages}>
+        <ScrollView ref={ref} contentStyle={styles.content}>
+          {messages.map((message) => (
+            <View key={message.id} style={[styles.message, message.mine && styles.mine]}>
+              <Text style={styles.text}>{message.text}</Text>
+            </View>
+          ))}
+        </ScrollView>
+      </View>
 
       <View style={styles.composer}>
         <TextInput

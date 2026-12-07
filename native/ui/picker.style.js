@@ -3,54 +3,58 @@ const theme = require('./theme')
 
 module.exports = StyleSheet.create({
   picker: {
-    marginHorizontal: 16,
-    marginBottom: 8
+    marginHorizontal: theme.pad.md,
+    marginTop: theme.gap.md,
+    marginBottom: theme.gap.sm
   },
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 10,
-    backgroundColor: theme.surface
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.pad.sm,
+    borderRadius: theme.radius,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   label: {
     color: theme.text,
-    fontSize: 16,
-    fontWeight: 'bold'
+    fontSize: theme.fontSize.lg,
+    fontWeight: theme.fontWeight.medium
   },
   caret: {
     color: theme.muted,
-    fontSize: 12
+    fontSize: theme.fontSize.xs
   },
   menu: {
-    marginTop: 4,
-    maxHeight: 320,
-    borderRadius: 10,
-    backgroundColor: theme.raised
-  },
-  hidden: {
-    display: 'none'
+    position: 'absolute',
+    left: theme.pad.md,
+    right: theme.pad.md,
+    maxHeight: 280,
+    borderRadius: theme.radius,
+    backgroundColor: theme.raised,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   menuContent: {
-    padding: 6,
+    padding: theme.gap.xs,
     gap: 2
   },
   item: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 6
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radiusSm
   },
   itemSelected: {
-    backgroundColor: theme.accent
+    backgroundColor: theme.selected
   },
   itemLabel: {
-    color: theme.line,
-    fontSize: 15
+    color: theme.textDim,
+    fontSize: theme.fontSize.base
   },
   itemLabelSelected: {
-    color: theme.text
+    color: theme.text,
+    fontWeight: theme.fontWeight.medium
   }
 })

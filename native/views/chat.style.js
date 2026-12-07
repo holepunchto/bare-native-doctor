@@ -3,55 +3,63 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   chat: {
-    flex: 1,
-    gap: 8
+    flex: 1
   },
   messages: {
     flex: 1
   },
   content: {
-    gap: 6,
-    paddingVertical: 8
+    gap: theme.gap.sm,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.md
   },
   message: {
     alignSelf: 'flex-start',
-    maxWidth: '80%',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    backgroundColor: theme.card
+    maxWidth: '78%',
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.pad.xs,
+    borderRadius: theme.radius,
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   mine: {
     alignSelf: 'flex-end',
-    backgroundColor: theme.accent
+    backgroundColor: theme.accentDim,
+    borderColor: theme.accentDim
   },
   text: {
     color: theme.text,
-    fontSize: 15
+    fontSize: theme.fontSize.lg,
+    lineHeight: theme.lineHeight.md
   },
   composer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8
+    gap: theme.gap.sm,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.sm
   },
   input: {
     flex: 1,
     color: theme.text,
-    fontSize: 15,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    backgroundColor: theme.surface
+    fontSize: theme.fontSize.lg,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   send: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   sendLabel: {
-    color: theme.text,
-    fontSize: 15,
-    fontWeight: 'bold'
+    color: theme.onAccent,
+    fontSize: theme.fontSize.base,
+    fontWeight: theme.fontWeight.semibold
   }
 })

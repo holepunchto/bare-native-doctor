@@ -7,12 +7,13 @@ module.exports = StyleSheet.create({
     backgroundColor: theme.console
   },
   content: {
-    padding: 16,
-    gap: 4
+    padding: theme.pad.sm,
+    gap: 3
   },
   line: {
-    color: theme.line,
+    color: theme.muted,
     fontFamily: theme.mono,
-    fontSize: 13
+    fontSize: theme.fontSize.sm,
+    lineHeight: theme.lineHeight.sm
   }
 })

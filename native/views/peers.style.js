@@ -3,31 +3,34 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   peers: {
-    paddingHorizontal: 16,
-    gap: 6
+    paddingHorizontal: theme.pad.md,
+    gap: theme.gap.sm
   },
   empty: {
     color: theme.muted,
-    fontSize: 14,
-    paddingVertical: 10
+    fontSize: theme.fontSize.base,
+    textAlign: 'center',
+    paddingVertical: theme.gap.xl
   },
   peer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    backgroundColor: theme.card
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.md,
+    borderRadius: theme.radius,
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   name: {
     color: theme.text,
-    fontSize: 15
+    fontSize: theme.fontSize.lg,
+    fontWeight: theme.fontWeight.medium
   },
   rssi: {
-    color: theme.muted,
+    color: theme.textDim,
     fontFamily: theme.mono,
-    fontSize: 13
+    fontSize: theme.fontSize.md
   }
 })

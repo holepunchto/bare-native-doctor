@@ -4,24 +4,28 @@ const theme = require('./theme')
 module.exports = StyleSheet.create({
   options: {
     flexDirection: 'row',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingBottom: 8
+    gap: theme.gap.sm,
+    paddingHorizontal: theme.pad.md,
+    paddingBottom: theme.gap.md
   },
   option: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 6,
-    backgroundColor: theme.surface
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radiusPill,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border
   },
   optionSelected: {
-    backgroundColor: theme.selected
+    backgroundColor: theme.selected,
+    borderColor: theme.accentDim
   },
   label: {
-    color: theme.muted,
-    fontSize: 14
+    color: theme.textDim,
+    fontSize: theme.fontSize.md,
+    fontWeight: theme.fontWeight.medium
   },
   labelSelected: {
-    color: theme.text
+    color: theme.accent
   }
 })
