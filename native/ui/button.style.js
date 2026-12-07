@@ -4,9 +4,7 @@ const theme = require('./theme')
 module.exports = StyleSheet.create({
   footer: {
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.md,
-    borderTopWidth: 1,
-    borderTopColor: theme.border
+    paddingVertical: theme.gap.md
   },
   button: {
     alignItems: 'center',

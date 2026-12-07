@@ -19,7 +19,6 @@ module.exports = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: theme.radius,
-    borderBottomLeftRadius: theme.radiusSm,
     backgroundColor: theme.card,
     borderWidth: 1,
     borderColor: theme.border
@@ -27,9 +26,7 @@ module.exports = StyleSheet.create({
   mine: {
     alignSelf: 'flex-end',
     backgroundColor: theme.accentDim,
-    borderColor: theme.accentDim,
-    borderBottomLeftRadius: theme.radius,
-    borderBottomRightRadius: theme.radiusSm
+    borderColor: theme.accentDim
   },
   text: {
     color: theme.text,
@@ -41,9 +38,7 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     gap: theme.gap.sm,
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.sm,
-    borderTopWidth: 1,
-    borderTopColor: theme.border
+    paddingVertical: theme.gap.sm
   },
   input: {
     flex: 1,

@@ -7,9 +7,7 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.md,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border
+    paddingVertical: theme.gap.md
   },
   title: {
     color: theme.text,

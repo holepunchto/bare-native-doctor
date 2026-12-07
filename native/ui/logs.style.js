@@ -4,9 +4,7 @@ const theme = require('./theme')
 module.exports = StyleSheet.create({
   logs: {
     flex: 1,
-    backgroundColor: theme.console,
-    borderTopWidth: 1,
-    borderTopColor: theme.border
+    backgroundColor: theme.console
   },
   content: {
     padding: theme.pad.sm,
