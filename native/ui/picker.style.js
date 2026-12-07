@@ -30,17 +30,13 @@ module.exports = StyleSheet.create({
   menu: {
     position: 'absolute',
     top: 56,
-    left: 0,
-    right: 0,
+    left: 16,
+    right: 16,
     maxHeight: 280,
     borderRadius: theme.radius,
     backgroundColor: theme.raised,
     borderWidth: 1,
-    borderColor: theme.border,
-    zIndex: 10
-  },
-  hidden: {
-    display: 'none'
+    borderColor: theme.border
   },
   menuContent: {
     padding: theme.gap.xs,
