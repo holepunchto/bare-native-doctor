@@ -62,15 +62,17 @@ function Chat({ store }) {
 
   return (
     <View style={styles.chat} onPointerUp={() => Keyboard.dismiss()}>
-      <ScrollView ref={ref} style={styles.messages} contentStyle={styles.content}>
-        {messages.map((message) => (
-          <View key={message.id} style={[styles.message, message.mine && styles.mine]}>
-            <Text style={styles.text}>{message.text}</Text>
-          </View>
-        ))}
-      </ScrollView>
+      <View style={styles.messages}>
+        <ScrollView ref={ref} contentStyle={styles.content}>
+          {messages.map((message) => (
+            <View key={message.id} style={[styles.message, message.mine && styles.mine]}>
+              <Text style={styles.text}>{message.text}</Text>
+            </View>
+          ))}
+        </ScrollView>
+      </View>
 
-      <View style={styles.composer} onPointerUp={() => {}}>
+      <View style={styles.composer}>
         <TextInput
           style={styles.input}
           value={draft}
