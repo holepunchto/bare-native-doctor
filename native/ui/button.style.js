@@ -8,14 +8,14 @@ module.exports = StyleSheet.create({
   },
   button: {
     alignItems: 'center',
-    paddingVertical: 14,
+    paddingVertical: theme.pad.sm,
     borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   label: {
     color: theme.onAccent,
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: 0.1
+    fontSize: theme.fontSize.xl,
+    fontWeight: theme.fontWeight.semibold,
+    letterSpacing: theme.letterSpacing.normal
   }
 })

@@ -11,14 +11,14 @@ module.exports = StyleSheet.create({
   },
   title: {
     color: theme.text,
-    fontSize: 22,
-    fontWeight: '600',
-    letterSpacing: -0.3
+    fontSize: theme.fontSize.title,
+    fontWeight: theme.fontWeight.semibold,
+    letterSpacing: theme.letterSpacing.tight
   },
   subtitle: {
     color: theme.muted,
-    fontSize: 12,
+    fontSize: theme.fontSize.sm,
     fontFamily: theme.mono,
-    letterSpacing: 0.2
+    letterSpacing: theme.letterSpacing.wide
   }
 })

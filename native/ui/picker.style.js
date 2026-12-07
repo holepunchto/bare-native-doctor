@@ -12,7 +12,7 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: 13,
+    paddingVertical: theme.pad.sm,
     borderRadius: theme.radius,
     backgroundColor: theme.surface,
     borderWidth: 1,
@@ -20,18 +20,18 @@ module.exports = StyleSheet.create({
   },
   label: {
     color: theme.text,
-    fontSize: 15,
-    fontWeight: '500'
+    fontSize: theme.fontSize.lg,
+    fontWeight: theme.fontWeight.medium
   },
   caret: {
     color: theme.muted,
-    fontSize: 11
+    fontSize: theme.fontSize.xs
   },
   menu: {
     position: 'absolute',
     top: 56,
-    left: 16,
-    right: 16,
+    left: theme.pad.md,
+    right: theme.pad.md,
     maxHeight: 280,
     borderRadius: theme.radius,
     backgroundColor: theme.raised,
@@ -44,7 +44,7 @@ module.exports = StyleSheet.create({
   },
   item: {
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: 11,
+    paddingVertical: theme.gap.sm,
     borderRadius: theme.radiusSm
   },
   itemSelected: {
@@ -52,10 +52,10 @@ module.exports = StyleSheet.create({
   },
   itemLabel: {
     color: theme.textDim,
-    fontSize: 14
+    fontSize: theme.fontSize.base
   },
   itemLabelSelected: {
     color: theme.text,
-    fontWeight: '500'
+    fontWeight: theme.fontWeight.medium
   }
 })

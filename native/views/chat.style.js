@@ -16,8 +16,8 @@ module.exports = StyleSheet.create({
   message: {
     alignSelf: 'flex-start',
     maxWidth: '78%',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.pad.xs,
     borderRadius: theme.radius,
     backgroundColor: theme.card,
     borderWidth: 1,
@@ -30,8 +30,8 @@ module.exports = StyleSheet.create({
   },
   text: {
     color: theme.text,
-    fontSize: 15,
-    lineHeight: 21
+    fontSize: theme.fontSize.lg,
+    lineHeight: theme.lineHeight.md
   },
   composer: {
     flexDirection: 'row',
@@ -43,23 +43,23 @@ module.exports = StyleSheet.create({
   input: {
     flex: 1,
     color: theme.text,
-    fontSize: 15,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
+    fontSize: theme.fontSize.lg,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
     borderRadius: theme.radius,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border
   },
   send: {
-    paddingHorizontal: 18,
-    paddingVertical: 11,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.sm,
     borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   sendLabel: {
     color: theme.onAccent,
-    fontSize: 14,
-    fontWeight: '600'
+    fontSize: theme.fontSize.base,
+    fontWeight: theme.fontWeight.semibold
   }
 })

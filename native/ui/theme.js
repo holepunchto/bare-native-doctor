@@ -16,7 +16,11 @@ module.exports = {
   border: '#1e2233',
   radius: 10,
   radiusSm: 6,
-  radiusLg: 14,
+  radiusPill: 20,
   gap: { xs: 4, sm: 8, md: 12, lg: 16, xl: 20 },
-  pad: { xs: 10, sm: 14, md: 16, lg: 20 }
+  pad: { xs: 10, sm: 14, md: 16, lg: 20 },
+  fontSize: { xs: 11, sm: 12, md: 13, base: 14, lg: 15, xl: 16, title: 22 },
+  fontWeight: { medium: '500', semibold: '600' },
+  letterSpacing: { tight: -0.3, normal: 0.1, wide: 0.2 },
+  lineHeight: { sm: 18, md: 21 }
 }

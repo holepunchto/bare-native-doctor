@@ -8,7 +8,7 @@ module.exports = StyleSheet.create({
   },
   empty: {
     color: theme.muted,
-    fontSize: 14,
+    fontSize: theme.fontSize.base,
     textAlign: 'center',
     paddingVertical: theme.gap.xl
   },
@@ -17,7 +17,7 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: 12,
+    paddingVertical: theme.gap.md,
     borderRadius: theme.radius,
     backgroundColor: theme.card,
     borderWidth: 1,
@@ -25,12 +25,12 @@ module.exports = StyleSheet.create({
   },
   name: {
     color: theme.text,
-    fontSize: 15,
-    fontWeight: '500'
+    fontSize: theme.fontSize.lg,
+    fontWeight: theme.fontWeight.medium
   },
   rssi: {
     color: theme.textDim,
     fontFamily: theme.mono,
-    fontSize: 13
+    fontSize: theme.fontSize.md
   }
 })

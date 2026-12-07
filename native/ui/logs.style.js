@@ -13,7 +13,7 @@ module.exports = StyleSheet.create({
   line: {
     color: theme.muted,
     fontFamily: theme.mono,
-    fontSize: 12,
-    lineHeight: 18
+    fontSize: theme.fontSize.sm,
+    lineHeight: theme.lineHeight.sm
   }
 })

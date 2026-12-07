@@ -11,7 +11,7 @@ module.exports = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: theme.pad.sm,
-    paddingVertical: 11,
+    paddingVertical: theme.gap.sm,
     borderRadius: theme.radius,
     backgroundColor: theme.card,
     borderWidth: 1,
@@ -19,12 +19,12 @@ module.exports = StyleSheet.create({
   },
   key: {
     color: theme.textDim,
-    fontSize: 13
+    fontSize: theme.fontSize.md
   },
   value: {
     color: theme.text,
     fontFamily: theme.mono,
-    fontSize: 14,
-    fontWeight: '500'
+    fontSize: theme.fontSize.base,
+    fontWeight: theme.fontWeight.medium
   }
 })

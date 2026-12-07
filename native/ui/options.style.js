@@ -9,9 +9,9 @@ module.exports = StyleSheet.create({
     paddingBottom: theme.gap.md
   },
   option: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radiusPill,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border
@@ -22,8 +22,8 @@ module.exports = StyleSheet.create({
   },
   label: {
     color: theme.textDim,
-    fontSize: 13,
-    fontWeight: '500'
+    fontSize: theme.fontSize.md,
+    fontWeight: theme.fontWeight.medium
   },
   labelSelected: {
     color: theme.accent
