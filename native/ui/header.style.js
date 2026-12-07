@@ -6,13 +6,13 @@ module.exports = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.md
   },
   title: {
     color: theme.text,
     fontSize: 20,
-    fontWeight: 'bold'
+    fontWeight: '500'
   },
   subtitle: {
     color: theme.muted,

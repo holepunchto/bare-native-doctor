@@ -3,17 +3,17 @@ const theme = require('./theme')
 
 module.exports = StyleSheet.create({
   footer: {
-    padding: 16
+    padding: theme.pad.md
   },
   button: {
     alignItems: 'center',
-    paddingVertical: 14,
-    borderRadius: 10,
+    paddingVertical: theme.gap.md,
+    borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   label: {
     color: theme.text,
     fontSize: 16,
-    fontWeight: 'bold'
+    fontWeight: '500'
   }
 })

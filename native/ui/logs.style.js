@@ -7,8 +7,8 @@ module.exports = StyleSheet.create({
     backgroundColor: theme.console
   },
   content: {
-    padding: 16,
-    gap: 4
+    padding: theme.pad.md,
+    gap: theme.gap.xs
   },
   line: {
     color: theme.line,

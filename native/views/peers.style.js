@@ -3,22 +3,22 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   peers: {
-    paddingHorizontal: 16,
-    gap: 6
+    paddingHorizontal: theme.pad.md,
+    gap: theme.gap.sm
   },
   empty: {
     color: theme.muted,
     fontSize: 14,
-    paddingVertical: 10
+    paddingVertical: theme.gap.sm
   },
   peer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
+    gap: theme.gap.md,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
     backgroundColor: theme.card
   },
   name: {

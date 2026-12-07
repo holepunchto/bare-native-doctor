@@ -3,45 +3,45 @@ const theme = require('./theme')
 
 module.exports = StyleSheet.create({
   picker: {
-    marginHorizontal: 16,
-    marginBottom: 8
+    marginHorizontal: theme.pad.md,
+    marginBottom: theme.gap.sm
   },
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 10,
+    gap: theme.gap.md,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.md,
+    borderRadius: theme.radius,
     backgroundColor: theme.surface
   },
   label: {
     color: theme.text,
     fontSize: 16,
-    fontWeight: 'bold'
+    fontWeight: '500'
   },
   caret: {
     color: theme.muted,
     fontSize: 12
   },
   menu: {
-    marginTop: 4,
+    marginTop: theme.gap.xs,
     maxHeight: 320,
-    borderRadius: 10,
+    borderRadius: theme.radius,
     backgroundColor: theme.raised
   },
   hidden: {
     display: 'none'
   },
   menuContent: {
-    padding: 6,
-    gap: 2
+    padding: theme.gap.sm,
+    gap: theme.gap.xs
   },
   item: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 6
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius
   },
   itemSelected: {
     backgroundColor: theme.accent

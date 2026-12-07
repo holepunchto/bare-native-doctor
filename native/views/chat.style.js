@@ -4,21 +4,21 @@ const theme = require('../ui/theme')
 module.exports = StyleSheet.create({
   chat: {
     flex: 1,
-    gap: 8
+    gap: theme.gap.sm
   },
   messages: {
     flex: 1
   },
   content: {
-    gap: 6,
-    paddingVertical: 8
+    gap: theme.gap.sm,
+    paddingVertical: theme.gap.sm
   },
   message: {
     alignSelf: 'flex-start',
     maxWidth: '80%',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
     backgroundColor: theme.card
   },
   mine: {
@@ -32,26 +32,26 @@ module.exports = StyleSheet.create({
   composer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8
+    gap: theme.gap.sm
   },
   input: {
     flex: 1,
     color: theme.text,
     fontSize: 15,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingHorizontal: theme.pad.sm,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
     backgroundColor: theme.surface
   },
   send: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingHorizontal: theme.pad.md,
+    paddingVertical: theme.gap.sm,
+    borderRadius: theme.radius,
     backgroundColor: theme.accent
   },
   sendLabel: {
     color: theme.text,
     fontSize: 15,
-    fontWeight: 'bold'
+    fontWeight: '500'
   }
 })

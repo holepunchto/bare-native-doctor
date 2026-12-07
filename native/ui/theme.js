@@ -8,6 +8,9 @@ module.exports = {
   accent: '#2d6cdf',
   selected: '#3a4154',
   text: '#ffffff',
-  muted: '#6d7484',
-  line: '#c8cdd8'
+  muted: '#8b91a0',
+  line: '#c8cdd8',
+  radius: 8,
+  gap: { xs: 4, sm: 8, md: 12, lg: 16 },
+  pad: { xs: 8, sm: 12, md: 16 }
 }
