@@ -104,15 +104,16 @@ function scan(log) {
 
   start()
 
-  return {
-    stop: () => {
-      if (stream) stream.end()
-      if (channel) channel.end()
-      central.stopScan()
-      central.destroy()
-    },
-    ui: peers.ui
+  const stop = () => {
+    if (stream) stream.end()
+    if (channel) channel.end()
+    central.stopScan()
+    central.destroy()
   }
+
+  Bare.on('exit', stop)
+
+  return { stop, ui: peers.ui }
 
   function connect(id) {
     const peer = seen.get(id)
@@ -215,14 +216,15 @@ function advertise(log) {
 
   start()
 
-  return {
-    stop: () => {
-      if (stream) stream.end()
-      server.stopAdvertising()
-      server.destroy()
-    },
-    ui: screen.ui
+  const stop = () => {
+    if (stream) stream.end()
+    server.stopAdvertising()
+    server.destroy()
   }
+
+  Bare.on('exit', stop)
+
+  return { stop, ui: screen.ui }
 
   function start() {
     if (advertising || server.state !== 'poweredOn') return
