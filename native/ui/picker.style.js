@@ -27,13 +27,6 @@ module.exports = StyleSheet.create({
     color: theme.muted,
     fontSize: theme.fontSize.xs
   },
-  overlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0
-  },
   menu: {
     position: 'absolute',
     left: theme.pad.md,

@@ -16,25 +16,19 @@ module.exports = function Picker({ items, value, onChange }) {
 
       {open
         ? createPortal(
-            <View style={styles.overlay} onPointerUp={() => setOpen(false)}>
-              <ScrollView
-                style={[styles.menu, { top }]}
-                contentStyle={styles.menuContent}
-                onPointerUp={() => {}}
-              >
-                {items.map((item) => (
-                  <Pressable
-                    key={item.name}
-                    style={[styles.item, item === value && styles.itemSelected]}
-                    onPress={() => select(item)}
-                  >
-                    <Text style={[styles.itemLabel, item === value && styles.itemLabelSelected]}>
-                      {item.name}
-                    </Text>
-                  </Pressable>
-                ))}
-              </ScrollView>
-            </View>,
+            <ScrollView style={[styles.menu, { top }]} contentStyle={styles.menuContent}>
+              {items.map((item) => (
+                <Pressable
+                  key={item.name}
+                  style={[styles.item, item === value && styles.itemSelected]}
+                  onPress={() => select(item)}
+                >
+                  <Text style={[styles.itemLabel, item === value && styles.itemLabelSelected]}>
+                    {item.name}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>,
             window
           )
         : null}
