@@ -11,7 +11,7 @@ module.exports = {
 
     sample()
 
-    return () => clearInterval(timer)
+    return { stop: () => clearInterval(timer) }
 
     function sample() {
       log.stats({ sample: ++samples, ...read() })

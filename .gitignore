@@ -15,3 +15,7 @@ npm-debug.*
 *.bundle.js
 web-build/
 build/
+out/
+out-dev/
+.bark/
+.refresh/
