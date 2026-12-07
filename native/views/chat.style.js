@@ -58,7 +58,7 @@ module.exports = StyleSheet.create({
     backgroundColor: theme.accent
   },
   sendLabel: {
-    color: '#fff',
+    color: theme.onAccent,
     fontSize: 14,
     fontWeight: '600'
   }

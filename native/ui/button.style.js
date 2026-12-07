@@ -13,7 +13,7 @@ module.exports = StyleSheet.create({
     backgroundColor: theme.accent
   },
   label: {
-    color: '#fff',
+    color: theme.onAccent,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: 0.1

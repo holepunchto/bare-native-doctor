@@ -9,6 +9,7 @@ module.exports = {
   accentDim: '#16a34a',
   selected: '#1a2e22',
   text: '#e8eaf0',
+  onAccent: '#ffffff',
   textDim: '#9ca3b8',
   muted: '#6b7385',
   line: '#2a2f3e',
