@@ -7,6 +7,9 @@
   "scripts": {
     "start": "expo start",
     "test": "prettier . --check",
+    "link": "npm run link:ios && npm run link:android",
+    "link:ios": "node scripts/link.mjs ios",
+    "link:android": "node scripts/link.mjs android",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "dev:ios": "bark dev --platform ios",
@@ -14,7 +17,20 @@
     "build:ios": "bark build --host ios-arm64",
     "build:android": "bark build --host android-arm64",
     "native:ios": "bark run --platform ios",
-    "native:android": "bark run --platform android"
+    "native:android": "bark run --platform android",
+    "gen:udx": "npx bare-pack --out app/views/udx/udx.bundle.js bare/udx.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:hyperdb": "npx bare-pack --out app/views/hyperdb/hyperdb.bundle.js bare/hyperdb/hyperdb.mjs --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:ipc": "npx bare-pack --out app/views/ipc/ipc.bundle.js bare/ipc.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:hypercore": "npx bare-pack --out app/views/hypercore/hypercore.bundle.js bare/hypercore/hypercore.mjs --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:os": "npx bare-pack --out app/views/os/os.bundle.js bare/os.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:checksum": "npx bare-pack --out app/views/checksum/checksum.bundle.js bare/checksum.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:videocapture": "npx bare-pack --out app/views/videocapture/videocapture.bundle.js bare/videocapture.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:videoconverter": "npx bare-pack --out app/views/videoconverter/videoconverter.bundle.js bare/videoconverter.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:rocksdb": "npx bare-pack --out app/views/rocksdb/rocksdb.bundle.js bare/rocksdb/index.mjs --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:bluetooth": "npx bare-pack --out app/views/bluetooth/bluetooth.bundle.js bare/bluetooth.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:lwp3": "npx bare-pack --out app/views/lwp3/lwp3.bundle.js bare/lwp3.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "gen:beacon": "npx bare-pack --out app/views/beacon/beacon.bundle.js bare/beacon.js --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm --host android-arm64 --host android-ia32 --host android-x64 --linked",
+    "bundle": "npm run gen:udx && npm run gen:hyperdb && npm run gen:ipc && npm run gen:hypercore && npm run gen:os && npm run gen:checksum && npm run gen:videocapture && npm run gen:videoconverter && npm run gen:rocksdb && npm run gen:bluetooth && npm run gen:lwp3 && npm run gen:beacon"
   },
   "repository": {
     "type": "git",
@@ -77,6 +93,10 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.10",
+    "bare-device": "^0.1.14",
+    "bare-link": "^4.0.1",
+    "bare-native": "^0.3.8",
+    "bare-pack": "^2.2.4",
     "prettier": "^3.5.3",
     "prettier-config-holepunch": "^2.0.0",
     "typescript": "~6.0.3"
