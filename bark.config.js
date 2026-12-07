@@ -72,7 +72,7 @@ function keystoreSigning() {
     sign: true,
     keystore: root(KEYSTORE),
     keystoreKey: process.env.KEYSTORE_KEY,
-    keystorePassword: process.env.KEYSTORE_PASSWORD
+    keystorePassword: 'pass:' + process.env.KEYSTORE_PASSWORD
   }
 }
 
