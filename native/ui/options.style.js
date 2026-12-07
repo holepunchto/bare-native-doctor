@@ -26,6 +26,6 @@ module.exports = StyleSheet.create({
     fontWeight: '500'
   },
   labelSelected: {
-    color: theme.text
+    color: theme.accent
   }
 })

@@ -28,12 +28,16 @@ module.exports = StyleSheet.create({
     fontSize: 11
   },
   menu: {
-    marginTop: theme.gap.xs,
+    position: 'absolute',
+    top: 56,
+    left: 0,
+    right: 0,
     maxHeight: 280,
     borderRadius: theme.radius,
     backgroundColor: theme.raised,
     borderWidth: 1,
-    borderColor: theme.border
+    borderColor: theme.border,
+    zIndex: 10
   },
   hidden: {
     display: 'none'
