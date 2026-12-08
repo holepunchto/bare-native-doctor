@@ -56,8 +56,12 @@ function capture(log, camera) {
     clearInterval(loop)
     clearInterval(stats)
 
-    close()
-    packet.destroy()
+    try {
+      close()
+      packet.destroy()
+    } catch (err) {
+      log(`error ${err.message}`)
+    }
 
     for (const file of files) if (fs.existsSync(file)) fs.unlinkSync(file)
   }
