@@ -6,7 +6,8 @@ const modules = [
   require('./modules/bluetooth'),
   require('./modules/videocapture'),
   require('./modules/videoconverter'),
-  require('./modules/beacon')
+  require('./modules/beacon'),
+  require('./modules/lwp3')
 ]
 
 const window = new Window(420, 760)
