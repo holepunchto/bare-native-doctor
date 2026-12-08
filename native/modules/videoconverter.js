@@ -18,140 +18,140 @@ const samples = {
 
 let registry = null
 
-module.exports = {
-  name: 'VideoConverter',
-  options: ['sample_30s-mkv.mkv', 'sample_30s-avi.avi'],
-  run(log, option) {
-    const screen = viewFactory(restart)
-
-    if (Bare.platform !== 'ios') {
-      log('ios only - uses h264_videotoolbox')
-      return { stop: () => {}, ui: screen.ui }
-    }
-
-    let current = null
-    let stopped = false
-
-    const server = http.createServer(serve)
-
-    server.on('error', (err) => fail(err))
-    server.listen(HTTP_PORT, '127.0.0.1')
-
-    start()
-
-    const stop = () => {
-      if (stopped) return
-      stopped = true
-      teardown()
-      server.close()
-    }
-
-    Bare.on('exit', stop)
-
-    return { stop, ui: screen.ui }
-
-    function restart() {
-      if (stopped) return
-      teardown()
-      start()
-    }
-
-    function teardown() {
-      if (current === null) return
-      current.destroy()
-      current = null
-    }
-
-    async function start() {
-      screen.url(null)
-      screen.status('transcoding')
-      log(`transcoding ${option}`)
-
-      const mine = session(log, screen)
-
-      current = mine
-
-      try {
-        await registerFormats()
-
-        const path = samplePath(option)
-
-        if (!fs.existsSync(path)) throw new Error(`sample not found: ${path}`)
-
-        const ready = await mine.open(path)
-
-        if (current !== mine) return
-
-        if (ready) screen.url(STREAM_URL)
-      } catch (err) {
-        if (current === mine) fail(err)
+module.exports =
+  Bare.platform === 'ios'
+    ? {
+        name: 'VideoConverter',
+        options: ['sample_30s-mkv.mkv', 'sample_30s-avi.avi'],
+        run
       }
+    : { name: 'VideoConverter', options: [], ui: viewFactory(() => {}).ui }
+
+function run(log, option) {
+  const screen = viewFactory(restart)
+
+  let current = null
+  let stopped = false
+
+  const server = http.createServer(serve)
+
+  server.on('error', (err) => fail(err))
+  server.listen(HTTP_PORT, '127.0.0.1')
+
+  start()
+
+  const stop = () => {
+    if (stopped) return
+    stopped = true
+    teardown()
+    server.close()
+  }
+
+  Bare.on('exit', stop)
+
+  return { stop, ui: screen.ui }
+
+  function restart() {
+    if (stopped) return
+    teardown()
+    start()
+  }
+
+  function teardown() {
+    if (current === null) return
+    current.destroy()
+    current = null
+  }
+
+  async function start() {
+    screen.url(null)
+    screen.status('transcoding')
+    log(`transcoding ${option}`)
+
+    const mine = session(log, screen)
+
+    current = mine
+
+    try {
+      await registerFormats()
+
+      const path = samplePath(option)
+
+      if (!fs.existsSync(path)) throw new Error(`sample not found: ${path}`)
+
+      const ready = await mine.open(path)
+
+      if (current !== mine) return
+
+      if (ready) screen.url(STREAM_URL)
+    } catch (err) {
+      if (current === mine) fail(err)
+    }
+  }
+
+  function fail(err) {
+    log(`error ${err.message}`)
+    screen.status('error')
+  }
+
+  async function serve(req, res) {
+    const url = req.url.split('?')[0]
+    const mine = current
+
+    if (mine === null) {
+      res.writeHead(503)
+      res.end('Not ready')
+      return
     }
 
-    function fail(err) {
-      log(`error ${err.message}`)
-      screen.status('error')
+    if (url === '/stream.m3u8') {
+      const playlist = Buffer.from(mine.playlist())
+
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.apple.mpegurl',
+        'Cache-Control': 'no-cache, no-store',
+        'Content-Length': '' + playlist.length
+      })
+      res.write(playlist)
+      res.end()
+      return
     }
 
-    async function serve(req, res) {
-      const url = req.url.split('?')[0]
-      const mine = current
+    if (url === '/init.mp4') {
+      const init = mine.init()
 
-      if (mine === null) {
+      if (init === null) {
         res.writeHead(503)
         res.end('Not ready')
         return
       }
 
-      if (url === '/stream.m3u8') {
-        const playlist = Buffer.from(mine.playlist())
-
-        res.writeHead(200, {
-          'Content-Type': 'application/vnd.apple.mpegurl',
-          'Cache-Control': 'no-cache, no-store',
-          'Content-Length': '' + playlist.length
-        })
-        res.write(playlist)
-        res.end()
-        return
-      }
-
-      if (url === '/init.mp4') {
-        const init = mine.init()
-
-        if (init === null) {
-          res.writeHead(503)
-          res.end('Not ready')
-          return
-        }
-
-        res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': '' + init.length })
-        res.write(init)
-        res.end()
-        return
-      }
-
-      const match = url.match(/^\/segment(\d+)\.mp4$/)
-
-      if (match !== null) {
-        const index = parseInt(match[1], 10)
-        const media = await mine.segment(index)
-
-        if (media === null) {
-          res.writeHead(404)
-          res.end('Segment not available')
-          return
-        }
-
-        res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': '' + media.length })
-        res.write(media)
-        res.end()
-        return
-      }
-
-      res.writeHead(404)
-      res.end('Not found')
+      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': '' + init.length })
+      res.write(init)
+      res.end()
+      return
     }
+
+    const match = url.match(/^\/segment(\d+)\.mp4$/)
+
+    if (match !== null) {
+      const index = parseInt(match[1], 10)
+      const media = await mine.segment(index)
+
+      if (media === null) {
+        res.writeHead(404)
+        res.end('Segment not available')
+        return
+      }
+
+      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': '' + media.length })
+      res.write(media)
+      res.end()
+      return
+    }
+
+    res.writeHead(404)
+    res.end('Not found')
   }
 }
 

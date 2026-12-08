@@ -45,7 +45,7 @@ function VideoConverter({ store }) {
   useEffect(() => store.subscribe(setState), [store])
 
   if (Bare.platform !== 'ios') {
-    return <Text style={styles.notice}>iOS only - uses h264_videotoolbox</Text>
+    return <Text style={styles.notice}>not available on android</Text>
   }
 
   return (
