@@ -1,0 +1,76 @@
+const { useEffect, useState } = require('react')
+const { Pressable, Text, View, WebView } = require('bark')
+const styles = require('./videoconverter.style')
+
+module.exports = function videoconverter(onRestart) {
+  const store = createStore(onRestart)
+
+  return {
+    ui: <VideoConverter store={store} />,
+    url: store.url,
+    status: store.status
+  }
+}
+
+function createStore(onRestart) {
+  const listeners = new Set()
+  let state = { url: null, status: 'idle' }
+
+  const set = (next) => {
+    state = next
+
+    for (const listener of listeners) listener(state)
+  }
+
+  const url = (value) => set({ ...state, url: value })
+
+  const status = (value) => set({ ...state, status: value })
+
+  const snapshot = () => state
+
+  const subscribe = (listener) => {
+    listeners.add(listener)
+
+    return () => {
+      listeners.delete(listener)
+    }
+  }
+
+  return { url, status, snapshot, subscribe, restart: onRestart }
+}
+
+function VideoConverter({ store }) {
+  const [state, setState] = useState(() => store.snapshot())
+
+  useEffect(() => store.subscribe(setState), [store])
+
+  if (Bare.platform !== 'ios') {
+    return <Text style={styles.notice}>iOS only - uses h264_videotoolbox</Text>
+  }
+
+  return (
+    <View style={styles.videoconverter}>
+      {state.url === null ? null : <WebView style={styles.player} html={page(state.url)} />}
+      <View style={styles.footer}>
+        <Text style={styles.status}>{state.status}</Text>
+        <Pressable style={styles.restart} onPress={store.restart}>
+          <Text style={styles.restartLabel}>Restart</Text>
+        </Pressable>
+      </View>
+    </View>
+  )
+}
+
+// A minimal dark page around the HLS stream. WKWebView plays it through the
+// video element on tap, possibly going fullscreen.
+function page(url) {
+  return (
+    '<!doctype html><html><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
+    '<body style="margin:0;background:#000">' +
+    '<video controls autoplay playsinline webkit-playsinline ' +
+    'style="width:100%;height:100%;background:#000" src="' +
+    url +
+    '"></video></body></html>'
+  )
+}

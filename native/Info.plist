@@ -26,6 +26,8 @@
   <string>Bare Doctor tests Bluetooth between devices.</string>
   <key>NSCameraUsageDescription</key>
   <string>Bare Doctor captures video to test the ffmpeg camera pipeline.</string>
+  <key>NSAllowsLocalNetworking</key>
+  <true/>
   <key>UIBackgroundModes</key>
   <array>
     <string>bluetooth-central</string>
