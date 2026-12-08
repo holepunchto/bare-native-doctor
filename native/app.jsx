@@ -58,11 +58,15 @@ module.exports = function App({ modules }) {
     <View style={styles.root}>
       <Header title='Bare Doctor' subtitle={`${Bare.platform}-${Bare.arch}`} />
       <Picker items={modules} value={selected} onChange={select} />
-      <Options values={selected.options} value={mode} onChange={pick} />
-      {session !== null && session.ui}
+      {selected.run !== undefined && (
+        <Options values={selected.options} value={mode} onChange={pick} />
+      )}
+      {session !== null ? session.ui : selected.ui}
       <Stats values={values} />
       <Logs lines={lines} />
-      <Button label={session !== null ? 'Stop' : 'Run'} onPress={toggle} />
+      {selected.run !== undefined && (
+        <Button label={session !== null ? 'Stop' : 'Run'} onPress={toggle} />
+      )}
     </View>
   )
 
