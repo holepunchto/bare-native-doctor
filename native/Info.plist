@@ -24,6 +24,8 @@
   <string>${author}</string>
   <key>NSBluetoothAlwaysUsageDescription</key>
   <string>Bare Doctor tests Bluetooth between devices.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Bare Doctor captures video to test the ffmpeg camera pipeline.</string>
   <key>UIBackgroundModes</key>
   <array>
     <string>bluetooth-central</string>
