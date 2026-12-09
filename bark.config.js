@@ -79,7 +79,8 @@ function androidBuild() {
 function darwinBuild() {
   return {
     infoPlist: root('native/Info.plist'),
-    sign: true
+    sign: true,
+    applicationIdentity: signingIdentity()
   }
 }
 
@@ -102,8 +103,18 @@ function plist(profile, key) {
     .trim()
 }
 
-function signingIdentity(profile) {
+function signingIdentity(profile = null) {
   const identities = execFileSync('security', ['find-identity', '-v', '-p', 'codesigning'])
+
+  if (profile === null) {
+    const match = identities
+      .toString()
+      .match(/"((?:Apple Development|Developer ID Application)[^"]+)"/)
+
+    if (match === null) throw new Error('No signing identity in the keychain')
+
+    return match[1]
+  }
 
   for (let i = 0; ; i++) {
     let certificate
