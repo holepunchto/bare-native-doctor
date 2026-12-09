@@ -5,6 +5,7 @@ module.exports = StyleSheet.create({
   logs: {
     flexGrow: 0,
     flexShrink: 1,
+    maxHeight: 120,
     backgroundColor: theme.console
   },
   content: {
