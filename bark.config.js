@@ -109,7 +109,7 @@ function signingIdentity(profile = null) {
   if (profile === null) {
     const match = identities
       .toString()
-      .match(/"((?:Apple Development|Developer ID Application)[^"]+)"/)
+      .match(/"((?:Apple Development|Apple Distribution|Developer ID Application)[^"]+)"/)
 
     if (match === null) throw new Error('No signing identity in the keychain')
 
