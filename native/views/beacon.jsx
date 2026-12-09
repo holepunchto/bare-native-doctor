@@ -131,6 +131,7 @@ function createStore(controls) {
 
   // Late teardown events must not render into a window the runtime is freeing.
   const close = () => {
+    state.busy = null
     closed = true
     listeners.clear()
   }
@@ -211,7 +212,7 @@ function Beacon({ store }) {
             This radio is empty. Put a core on it and the next phone to walk up reads it.
           </Text>
           <Row>
-            <Button label='Put a core on it' onPress={() => store.open('replace')} busy={busy} />
+            <Button label='Put a core on it' onPress={() => store.open('replace')} />
           </Row>
         </View>
       )}
@@ -230,19 +231,14 @@ function Beacon({ store }) {
               ) : (
                 <Button label='Read' onPress={store.read} busy={busy} />
               )}
-              <Button
-                label='Replace the core'
-                danger
-                onPress={() => store.open('replace')}
-                busy={busy}
-              />
+              <Button label='Replace the core' danger onPress={() => store.open('replace')} />
             </Row>
           )}
 
           {state.used && (
             <Row>
               <Button label='Read' onPress={store.read} busy={busy} />
-              <Button label='Add a block' onPress={() => store.open('append')} busy={busy} />
+              <Button label='Add a block' onPress={() => store.open('append')} />
             </Row>
           )}
 
