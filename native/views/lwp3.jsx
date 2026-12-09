@@ -97,7 +97,7 @@ function LWP3({ store }) {
   }
 
   return (
-    <ScrollView style={styles.lwp3} contentStyle={styles.content}>
+    <View style={styles.lwp3}>
       <Text style={styles.status}>{LABELS[state.status]}</Text>
       {state.name !== null && <Text style={styles.detail}>hub: {state.name}</Text>}
       {state.battery !== null && <Text style={styles.detail}>battery {state.battery}%</Text>}
@@ -153,7 +153,7 @@ function LWP3({ store }) {
       >
         <Text style={styles.offLabel}>power off hub</Text>
       </Pressable>
-    </ScrollView>
+    </View>
   )
 }
 

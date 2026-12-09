@@ -3,13 +3,11 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   lwp3: {
-    flex: 1
-  },
-  content: {
+    flex: 1,
     alignItems: 'center',
-    gap: theme.gap.md,
+    gap: theme.gap.sm,
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.md
+    paddingVertical: theme.gap.sm
   },
   status: {
     color: theme.text,
@@ -37,10 +35,10 @@ module.exports = StyleSheet.create({
     fontWeight: theme.fontWeight.semibold
   },
   speeds: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    gap: theme.gap.xs
   },
   pill: {
-    marginHorizontal: theme.gap.xs,
     paddingHorizontal: theme.pad.sm,
     paddingVertical: theme.gap.sm,
     borderRadius: theme.radiusPill,
@@ -65,9 +63,9 @@ module.exports = StyleSheet.create({
     justifyContent: 'center'
   },
   padButton: {
-    width: 90,
-    height: 90,
-    margin: theme.gap.sm,
+    width: 64,
+    height: 64,
+    margin: theme.gap.xs,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radius,
@@ -78,7 +76,7 @@ module.exports = StyleSheet.create({
   },
   padLabel: {
     color: theme.text,
-    fontSize: theme.fontSize.xl,
+    fontSize: theme.fontSize.base,
     fontWeight: theme.fontWeight.semibold
   },
   disabled: {
@@ -89,13 +87,13 @@ module.exports = StyleSheet.create({
     gap: theme.gap.sm
   },
   dot: {
-    width: 36,
-    height: 36,
-    borderRadius: 18
+    width: 28,
+    height: 28,
+    borderRadius: 14
   },
   off: {
     paddingHorizontal: theme.pad.md,
-    paddingVertical: theme.gap.sm
+    paddingVertical: theme.gap.xs
   },
   offLabel: {
     color: theme.textDim,
