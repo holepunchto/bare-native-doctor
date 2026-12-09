@@ -103,8 +103,6 @@ function plist(profile, key) {
     .trim()
 }
 
-// Finds the signing identity from the keychain. With a profile, matches the
-// certificates it embeds. Without one (macOS), takes the first identity found.
 function signingIdentity(profile = null) {
   const identities = execFileSync('security', ['find-identity', '-v', '-p', 'codesigning'])
 
