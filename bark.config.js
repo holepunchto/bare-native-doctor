@@ -26,7 +26,20 @@ module.exports = ({ platform }) => {
     entry: 'native/index.jsx',
     runtime: 'bare-native/runtime',
     // Internal JSX requires are explicit, so each module reads like JavaScript.
-    build: platform === 'ios' ? iosBuild(profile) : platform === 'android' ? androidBuild() : {}
+    build: buildFor(platform, profile)
+  }
+}
+
+function buildFor(platform, profile) {
+  switch (platform) {
+    case 'ios':
+      return iosBuild(profile)
+    case 'android':
+      return androidBuild()
+    case 'darwin':
+      return darwinBuild()
+    default:
+      return {}
   }
 }
 
@@ -60,6 +73,13 @@ function androidBuild() {
   return {
     manifest: root('native/AndroidManifest.xml'),
     ...keystoreSigning()
+  }
+}
+
+function darwinBuild() {
+  return {
+    infoPlist: root('native/Info.plist'),
+    sign: true
   }
 }
 
