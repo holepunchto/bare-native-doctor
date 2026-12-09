@@ -80,22 +80,8 @@ function darwinBuild() {
   return {
     infoPlist: root('native/Info.plist'),
     sign: true,
-    applicationIdentity: keychainIdentity()
+    applicationIdentity: signingIdentity()
   }
-}
-
-// macOS signs with an identity from the keychain alone; there is no profile
-// to read one from.
-function keychainIdentity() {
-  const identities = execFileSync('security', ['find-identity', '-v', '-p', 'codesigning'])
-
-  const match = identities
-    .toString()
-    .match(/"((?:Apple Development|Developer ID Application)[^"]+)"/)
-
-  if (match === null) throw new Error('No signing identity in the keychain')
-
-  return match[1]
 }
 
 function keystoreSigning() {
@@ -117,8 +103,20 @@ function plist(profile, key) {
     .trim()
 }
 
-function signingIdentity(profile) {
+// Finds the signing identity from the keychain. With a profile, matches the
+// certificates it embeds. Without one (macOS), takes the first identity found.
+function signingIdentity(profile = null) {
   const identities = execFileSync('security', ['find-identity', '-v', '-p', 'codesigning'])
+
+  if (profile === null) {
+    const match = identities
+      .toString()
+      .match(/"((?:Apple Development|Developer ID Application)[^"]+)"/)
+
+    if (match === null) throw new Error('No signing identity in the keychain')
+
+    return match[1]
+  }
 
   for (let i = 0; ; i++) {
     let certificate
