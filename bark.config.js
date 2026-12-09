@@ -78,7 +78,8 @@ function androidBuild() {
 
 function darwinBuild() {
   return {
-    infoPlist: root('native/Info.plist')
+    infoPlist: root('native/Info.plist'),
+    sign: true
   }
 }
 
