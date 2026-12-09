@@ -79,8 +79,23 @@ function androidBuild() {
 function darwinBuild() {
   return {
     infoPlist: root('native/Info.plist'),
-    sign: true
+    sign: true,
+    applicationIdentity: keychainIdentity()
   }
+}
+
+// macOS signs with an identity from the keychain alone; there is no profile
+// to read one from.
+function keychainIdentity() {
+  const identities = execFileSync('security', ['find-identity', '-v', '-p', 'codesigning'])
+
+  const match = identities
+    .toString()
+    .match(/"((?:Apple Development|Developer ID Application)[^"]+)"/)
+
+  if (match === null) throw new Error('No signing identity in the keychain')
+
+  return match[1]
 }
 
 function keystoreSigning() {
