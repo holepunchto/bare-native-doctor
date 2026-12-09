@@ -61,7 +61,9 @@ module.exports = function App({ modules }) {
       {selected.run !== undefined && (
         <Options values={selected.options} value={mode} onChange={pick} />
       )}
-      {session !== null ? session.ui : selected.ui}
+      <View style={{ flex: 1, overflow: 'hidden' }}>
+        {session !== null ? session.ui : selected.ui}
+      </View>
       <Stats values={values} />
       <Logs lines={lines} />
       {selected.run !== undefined && (
