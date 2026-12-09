@@ -3,7 +3,8 @@ const theme = require('./theme')
 
 module.exports = StyleSheet.create({
   logs: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
     backgroundColor: theme.console
   },
   content: {
