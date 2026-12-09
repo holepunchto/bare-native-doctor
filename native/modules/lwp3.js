@@ -19,11 +19,6 @@ const PAIRING_RETRY_DELAY = 3000
 // Connecting while a scan winds down gives GATT error 133 on Android.
 const CONNECT_DELAY = 500
 
-// Android BLE auth failures name no cause; the grant is the fix.
-const GRANT =
-  'adb shell pm grant to.holepunch.bare.native.doctor.dev ' +
-  'android.permission.BLUETOOTH_SCAN android.permission.BLUETOOTH_CONNECT'
-
 const isAndroid = Bare.platform === 'android'
 const scanOptions = isAndroid ? { scanMode: Central.SCAN_MODE_LOW_LATENCY } : undefined
 
@@ -581,7 +576,7 @@ function describe(err) {
   const message = err.message || String(err)
   const auth = /unauthorized|permission|denied|security/i.test((err.code || '') + ' ' + message)
 
-  return isAndroid && auth ? `${message} - missing the Bluetooth grant: ${GRANT}` : message
+  return message
 }
 
 function same(a, b) {
