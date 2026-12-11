@@ -33,8 +33,6 @@ function createStore(onRestart) {
 
   const player = { current: null }
 
-  // Unloading the document is what stops playback: a WKWebView keeps playing
-  // when it is only removed from its superview, as it is on unmount.
   const blank = () => {
     if (player.current !== null) player.current.html = BLANK
   }
