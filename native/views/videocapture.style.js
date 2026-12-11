@@ -3,6 +3,7 @@ const theme = require('../ui/theme')
 
 module.exports = StyleSheet.create({
   capture: {
+    flex: 1,
     paddingHorizontal: theme.pad.md,
     gap: theme.gap.sm
   },
@@ -20,7 +21,9 @@ module.exports = StyleSheet.create({
     fontSize: theme.fontSize.base
   },
   preview: {
+    flex: 1,
     width: '100%',
+    resizeMode: 'contain',
     borderRadius: theme.radius,
     borderWidth: 1,
     borderColor: theme.border

@@ -51,10 +51,7 @@ function VideoCapture({ store }) {
           <Text style={styles.empty}>Waiting for frames...</Text>
         </View>
       ) : (
-        <Image
-          style={[styles.preview, { aspectRatio: frame.width / frame.height }]}
-          source={frame.path}
-        />
+        <Image style={styles.preview} source={frame.path} />
       )}
       <View style={styles.controls}>
         <Pressable style={styles.toggle} onPress={toggle}>
