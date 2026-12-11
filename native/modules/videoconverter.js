@@ -19,7 +19,7 @@ const samples = {
 let registry = null
 
 module.exports =
-  Bare.platform === 'ios'
+  Bare.platform === 'ios' || Bare.platform === 'darwin'
     ? {
         name: 'VideoConverter',
         options: ['sample_30s-mkv.mkv', 'sample_30s-avi.avi'],
