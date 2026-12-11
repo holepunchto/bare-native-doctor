@@ -44,8 +44,8 @@ function VideoConverter({ store }) {
 
   useEffect(() => store.subscribe(setState), [store])
 
-  if (Bare.platform !== 'ios') {
-    return <Text style={styles.notice}>not available on android</Text>
+  if (Bare.platform !== 'ios' && Bare.platform !== 'darwin') {
+    return <Text style={styles.notice}>VideoConverter is only available on iOS and macOS</Text>
   }
 
   return (
