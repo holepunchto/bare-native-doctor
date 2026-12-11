@@ -2,13 +2,16 @@ const { useEffect, useState } = require('react')
 const { Pressable, Text, View, WebView } = require('bark')
 const styles = require('./videoconverter.style')
 
+const BLANK = '<!doctype html><html><body style="margin:0;background:#000"></body></html>'
+
 module.exports = function videoconverter(onRestart) {
   const store = createStore(onRestart)
 
   return {
     ui: <VideoConverter store={store} />,
     url: store.url,
-    status: store.status
+    status: store.status,
+    blank: store.blank
   }
 }
 
@@ -28,6 +31,14 @@ function createStore(onRestart) {
 
   const snapshot = () => state
 
+  const player = { current: null }
+
+  // Unloading the document is what stops playback: a WKWebView keeps playing
+  // when it is only removed from its superview, as it is on unmount.
+  const blank = () => {
+    if (player.current !== null) player.current.html = BLANK
+  }
+
   const subscribe = (listener) => {
     listeners.add(listener)
 
@@ -36,7 +47,7 @@ function createStore(onRestart) {
     }
   }
 
-  return { url, status, snapshot, subscribe, restart: onRestart }
+  return { url, status, snapshot, subscribe, player, blank, restart: onRestart }
 }
 
 function VideoConverter({ store }) {
@@ -50,7 +61,9 @@ function VideoConverter({ store }) {
 
   return (
     <View style={styles.videoconverter}>
-      {state.url === null ? null : <WebView style={styles.player} html={page(state.url)} />}
+      {state.url === null ? null : (
+        <WebView ref={store.player} style={styles.player} html={page(state.url)} />
+      )}
       <View style={styles.footer}>
         <Text style={styles.status}>{state.status}</Text>
         <Pressable style={styles.restart} onPress={store.restart}>
@@ -68,7 +81,7 @@ function page(url) {
     '<!doctype html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
     '<body style="margin:0;background:#000">' +
-    '<video controls autoplay playsinline webkit-playsinline ' +
+    '<video controls playsinline webkit-playsinline ' +
     'style="width:100%;height:100%;background:#000" src="' +
     url +
     '"></video></body></html>'

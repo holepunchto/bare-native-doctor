@@ -43,6 +43,7 @@ function run(log, option) {
   const stop = () => {
     if (stopped) return
     stopped = true
+    screen.blank()
     teardown()
     server.close()
   }
@@ -64,6 +65,7 @@ function run(log, option) {
   }
 
   async function start() {
+    screen.blank()
     screen.url(null)
     screen.status('transcoding')
     log(`transcoding ${option}`)
