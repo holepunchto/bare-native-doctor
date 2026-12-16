@@ -37,6 +37,12 @@ jobs:
           - os: macos-latest
             platform: darwin
             arch: arm64
+          - os: ubuntu-latest
+            platform: linux
+            arch: x64
+          - os: ubuntu-22.04-arm
+            platform: linux
+            arch: arm64
           - os: windows-latest
             platform: win32
             arch: x64
