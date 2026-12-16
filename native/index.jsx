@@ -1,14 +1,7 @@
 const { render, Window } = require('bark')
 const App = require('./app.jsx')
 
-const modules = [
-  require('./modules/os'),
-  require('./modules/bluetooth'),
-  require('./modules/videocapture'),
-  require('./modules/videoconverter'),
-  require('./modules/beacon'),
-  require('./modules/lwp3')
-]
+const modules = require('#modules')
 
 const window = new Window(420, 760)
 
