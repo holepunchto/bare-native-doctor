@@ -50,8 +50,9 @@ function root(file) {
 function iosBuild(profile) {
   return {
     infoPlist: root('native/Info.plist'),
+    // iOS signs by default, which needs a keychain that CI has not got.
     ...(profile === null
-      ? {}
+      ? { sign: false }
       : {
           sign: true,
           applicationIdentity: signingIdentity(profile),
