@@ -27,13 +27,7 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: android
-            arch: arm
-          - os: ubuntu-latest
-            platform: android
             arch: arm64
-          - os: ubuntu-latest
-            platform: android
-            arch: ia32
           - os: ubuntu-latest
             platform: android
             arch: x64
