@@ -77,10 +77,12 @@ function androidBuild() {
 }
 
 function darwinBuild() {
+  const identity = signingIdentity()
+
   return {
     infoPlist: root('native/Info.plist'),
-    sign: true,
-    applicationIdentity: signingIdentity()
+    // No keychain on CI, so build unsigned there.
+    ...(identity === null ? {} : { sign: true, applicationIdentity: identity })
   }
 }
 
@@ -111,9 +113,7 @@ function signingIdentity(profile = null) {
       .toString()
       .match(/"((?:Apple Development|Apple Distribution|Developer ID Application)[^"]+)"/)
 
-    if (match === null) throw new Error('No signing identity in the keychain')
-
-    return match[1]
+    return match === null ? null : match[1]
   }
 
   for (let i = 0; ; i++) {
