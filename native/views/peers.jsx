@@ -5,7 +5,7 @@ const styles = require('./peers.style')
 module.exports = function peers(onSelect) {
   const store = createStore(onSelect)
 
-  return { update: store.update, ui: <Peers store={store} /> }
+  return { update: store.update, remove: store.remove, ui: <Peers store={store} /> }
 }
 
 function createStore(onSelect) {
@@ -15,6 +15,14 @@ function createStore(onSelect) {
   const update = (id, name, rssi) => {
     rows.set(id, { id, name, rssi })
 
+    publish()
+  }
+
+  const remove = (id) => {
+    if (rows.delete(id)) publish()
+  }
+
+  const publish = () => {
     const snapshot = [...rows.values()]
 
     for (const listener of listeners) listener(snapshot)
@@ -32,7 +40,7 @@ function createStore(onSelect) {
 
   const select = (id) => onSelect(id)
 
-  return { update, snapshot, subscribe, select }
+  return { update, remove, snapshot, subscribe, select }
 }
 
 function Peers({ store }) {
