@@ -4,6 +4,7 @@ const viewFactory = require('../views/bluetooth.jsx')
 
 const SERVICE_UUID = 'B4A3C8A7-0000-1000-8000-00805F9B34FB'
 const PSM_UUID = 'B4A3C8A7-0003-1000-8000-00805F9B34FB'
+const STALE = 10000
 
 const scanOptions =
   Bare.platform === 'android' ? { scanMode: Central.SCAN_MODE_LOW_LATENCY } : undefined
@@ -21,7 +22,7 @@ function scan(log) {
 
   let stream = null
 
-  const peers = viewFactory(connect, (text) => {
+  const peers = viewFactory(pick, (text) => {
     if (stream) stream.write(Buffer.from(text))
   })
 
@@ -29,8 +30,12 @@ function scan(log) {
   let adverts = 0
   let scanning = false
   let channel = null
+  let retrying = null
+  let refreshed = false
+  let tried = null
 
   const seen = new Map()
+  const lastSeen = new Map()
 
   central.on('stateChange', (state) => {
     log(`state ${state}`)
@@ -51,19 +56,28 @@ function scan(log) {
     if (!seen.has(peer.id)) found++
 
     seen.set(peer.id, peer)
+    lastSeen.set(peer.id, Date.now())
 
     peers.update(peer.id, name, peer.rssi)
 
     log.stats({ peers: found, adverts })
+
+    if (retrying === peer.id) {
+      retrying = null
+      connect(peer.id)
+    }
   })
 
+  central.on('remove', (peer) => forget(peer.id))
+
   central.on('connect', (peripheral) => {
+    tried = null
     log('connected')
 
     peripheral.on('servicesDiscover', (services) => {
       const service = services.find((service) => same(service.uuid, SERVICE_UUID))
 
-      if (service === undefined) return log('service not found')
+      if (service === undefined) return refresh(peripheral)
 
       peripheral.discoverCharacteristics(service, [PSM_UUID])
     })
@@ -99,12 +113,30 @@ function scan(log) {
   central.on('error', (err) => {
     log(`error ${err.code || ''} ${err.message}`)
 
-    if (err.code === 'CONNECTION_FAILED' || err.code === 'DISCONNECT') start()
+    if (err.code === 'CONNECTION_FAILED' && tried !== null) {
+      const peer = seen.get(tried)
+      tried = null
+      if (peer !== undefined && central.removeDevice !== undefined) central.removeDevice(peer)
+    }
+
+    if (err.code === 'CONNECTION_FAILED' || err.code === 'DISCONNECT') return start()
+    if (err.message.startsWith('Unknown peripheral')) return start()
   })
+
+  const sweeper = setInterval(() => {
+    if (!scanning) return
+
+    const cutoff = Date.now() - STALE
+
+    for (const [id, at] of lastSeen) {
+      if (at < cutoff) forget(id)
+    }
+  }, STALE / 2)
 
   start()
 
   const stop = () => {
+    clearInterval(sweeper)
     if (stream) stream.end()
     if (channel) channel.end()
     central.stopScan()
@@ -121,6 +153,7 @@ function scan(log) {
     if (peer === undefined || !scanning) return
 
     scanning = false
+    tried = id
     central.stopScan()
 
     log(`connecting to ${peer.name || id}`)
@@ -130,6 +163,33 @@ function scan(log) {
     } catch (err) {
       log(`error ${err.message}`)
     }
+  }
+
+  function pick(id) {
+    refreshed = false
+    connect(id)
+  }
+
+  function forget(id) {
+    seen.delete(id)
+    lastSeen.delete(id)
+    peers.remove(id)
+  }
+
+  // BlueZ may answer service discovery from a stale cache; forget the peer
+  // once and reconnect after it is rediscovered.
+  function refresh(peripheral) {
+    if (central.removeDevice === undefined || refreshed) {
+      log('service not found')
+      peripheral.destroy()
+      return start()
+    }
+
+    refreshed = true
+    retrying = peripheral.id
+    log('service not found, refreshing peer')
+    central.removeDevice(peripheral)
+    start()
   }
 
   function start() {

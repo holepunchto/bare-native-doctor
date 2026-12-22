@@ -9,6 +9,7 @@ module.exports = function bluetooth(onSelect, onSend) {
 
   return {
     update: peersView.update,
+    remove: peersView.remove,
     chat: chatView.add,
     show: store.show,
     ui: <Bluetooth chat={chatView.ui} peers={peersView.ui} store={store} />
