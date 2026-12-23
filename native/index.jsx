@@ -1,6 +1,6 @@
 const { render, Window } = require('bark')
 const App = require('./app.jsx')
-const drive = require('./drive')
+const drive = require('./lib/drive')
 
 const modules = require('#modules')
 

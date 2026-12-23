@@ -6,8 +6,13 @@ const SERVICE_UUID = 'B4A3C8A7-0000-1000-8000-00805F9B34FB'
 const PSM_UUID = 'B4A3C8A7-0003-1000-8000-00805F9B34FB'
 const STALE = 10000
 
-const scanOptions =
-  Bare.platform === 'android' ? { scanMode: Central.SCAN_MODE_LOW_LATENCY } : undefined
+// A peer is dropped unless it is seen again within STALE, so the scan must
+// report every advert. Apple reports each peer once unless asked otherwise.
+const scanOptions = {
+  android: { scanMode: Central.SCAN_MODE_LOW_LATENCY },
+  ios: { allowDuplicates: true },
+  darwin: { allowDuplicates: true }
+}[Bare.platform]
 
 module.exports = {
   name: 'Bluetooth',

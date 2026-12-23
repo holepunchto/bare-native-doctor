@@ -1,17 +1,36 @@
 const Pipe = require('bare-pipe')
+const tcp = require('bare-tcp')
 const fs = require('bare-fs')
 
 const PATH = '/tmp/bare-doctor.sock'
+const PORT = 9222
 
 const DESKTOP = ['linux', 'darwin', 'win32']
 
 exports.listen = (window) => {
-  if (!DESKTOP.includes(Bare.platform)) {
-    throw new Error(`drive is desktop only, got: ${Bare.platform}`)
+  // Loopback only: reachable off-device through a bridge
+  // (none on desktop, adb forward on Android, iproxy on iOS).
+  const server = tcp.createServer(connection)
+  server.listen(PORT, '127.0.0.1')
+  console.log(`drive listening on 127.0.0.1:${PORT}`)
+
+  if (DESKTOP.includes(Bare.platform)) {
+    // A previous run may have left its socket behind.
+    try {
+      fs.unlinkSync(PATH)
+    } catch {}
+
+    Pipe.createServer(connection).listen(PATH)
+    console.log(`drive listening on ${PATH}`)
   }
 
-  const server = Pipe.createServer((socket) => {
+  return server
+
+  function connection(socket) {
     let buffer = ''
+
+    // A client that drops mid-reply must not take the app down.
+    socket.on('error', () => {})
 
     socket.on('data', (data) => {
       buffer += Buffer.from(data).toString()
@@ -24,17 +43,7 @@ exports.listen = (window) => {
         if (line) dispatch(line, socket)
       }
     })
-  })
-
-  // A previous run may have left its socket behind.
-  try {
-    fs.unlinkSync(PATH)
-  } catch {}
-
-  server.listen(PATH)
-  console.log(`drive listening on ${PATH}`)
-
-  return server
+  }
 
   function dispatch(line, socket) {
     const space = line.indexOf(' ')
