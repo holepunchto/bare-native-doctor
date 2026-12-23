@@ -29,6 +29,9 @@ exports.listen = (window) => {
   function connection(socket) {
     let buffer = ''
 
+    // A client that drops mid-reply must not take the app down.
+    socket.on('error', () => {})
+
     socket.on('data', (data) => {
       buffer += Buffer.from(data).toString()
 
