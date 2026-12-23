@@ -19,5 +19,4 @@ Goal: prove the UI driver works on a real iPhone over USB.
 ## After the POC
 
 - [ ] Decide the production switch for mobile (flag vs build mode).
-- [ ] Extract the core (tap/type/texts) into a lib, transport-agnostic.
 - [ ] Drop this file before any merge.
