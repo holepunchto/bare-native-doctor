@@ -2,7 +2,7 @@ const Pipe = require('bare-pipe')
 const tcp = require('bare-tcp')
 const fs = require('bare-fs')
 
-const PATH = '/tmp/bare-doctor.sock'
+const PATH = Bare.platform === 'win32' ? '\\\\.\\pipe\\bare-doctor' : '/tmp/bare-doctor.sock'
 const PORT = 9222
 
 const DESKTOP = ['linux', 'darwin', 'win32']

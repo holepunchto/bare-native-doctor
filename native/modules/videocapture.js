@@ -80,6 +80,13 @@ function capture(log, camera) {
       options.set('video_device_index', camera)
       options.set('preset', 'ultrafast')
       options.set('input_queue_size', '3')
+    } else if (Bare.platform === 'win32') {
+      // dshow has no camera_index, and takes the pixel format the camera offers.
+      options.set('framerate', '30')
+      options.set('video_size', '640x480')
+      // A dshow read blocks until the next frame, which starves the event loop.
+      // AVFMT_FLAG_NONBLOCK, which this FFmpeg build does not know by name.
+      options.set('fflags', '4')
     } else {
       options.set('framerate', '30')
       options.set('video_size', '640x480')
@@ -93,7 +100,7 @@ function capture(log, camera) {
     let context
 
     try {
-      context = new ffmpeg.InputFormatContext(new ffmpeg.InputFormat(), options, '0:')
+      context = new ffmpeg.InputFormatContext(new ffmpeg.InputFormat(), options, url(camera))
     } catch (err) {
       if (Bare.platform === 'android') {
         throw new Error(
@@ -266,6 +273,19 @@ function capture(log, camera) {
 
     if (!stopped && Date.now() - lastFrame > STALL_MS) reopen()
   }
+}
+
+// dshow opens a camera by name, the others by index.
+function url(camera) {
+  if (Bare.platform !== 'win32') return '0:'
+
+  const cameras = ffmpeg.InputFormat.listDevices().filter((device) =>
+    device.mediaTypes.includes(ffmpeg.constants.mediaTypes.VIDEO)
+  )
+
+  if (cameras.length === 0) throw new Error('no camera')
+
+  return `video=${cameras[Math.min(Number(camera), cameras.length - 1)].name}`
 }
 
 function tmp(slot) {
