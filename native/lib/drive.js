@@ -2,7 +2,6 @@ const Pipe = require('bare-pipe')
 const tcp = require('bare-tcp')
 const fs = require('bare-fs')
 
-// Windows has no Unix sockets on disk, only named pipes.
 const PATH = Bare.platform === 'win32' ? '\\\\.\\pipe\\bare-doctor' : '/tmp/bare-doctor.sock'
 const PORT = 9222
 

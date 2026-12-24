@@ -16,8 +16,6 @@ const samples = {
   'sample_30s-avi.avi': () => require.asset('../../assets/videos/sample_30s-avi.avi')
 }
 
-// The video codec and its encoder; without one there is nothing to stream.
-// h264_mf refuses to run on a UI thread, so Windows encodes VP9 in software.
 const ENCODERS = {
   ios: ['H264', 'h264_videotoolbox'],
   darwin: ['H264', 'h264_videotoolbox'],
