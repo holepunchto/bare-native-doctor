@@ -1,9 +1,14 @@
 const { Central, Characteristic, Server, Service } = require('bare-bluetooth')
 const FramedStream = require('framed-stream')
+const gatt = require('../lib/gatt-channel')
 const viewFactory = require('../views/bluetooth.jsx')
 
 const SERVICE_UUID = 'B4A3C8A7-0000-1000-8000-00805F9B34FB'
 const PSM_UUID = 'B4A3C8A7-0003-1000-8000-00805F9B34FB'
+const CHAT_UUID = 'B4A3C8A7-0004-1000-8000-00805F9B34FB'
+
+// Windows has no L2CAP channels, so a link with it chats over CHAT_UUID.
+const L2CAP = Bare.platform !== 'win32'
 const STALE = 10000
 
 // A peer is dropped unless it is seen again within STALE, so the scan must
@@ -79,18 +84,22 @@ function scan(log) {
     tried = null
     log('connected')
 
+    let chat
+
     peripheral.on('servicesDiscover', (services) => {
       const service = services.find((service) => same(service.uuid, SERVICE_UUID))
 
       if (service === undefined) return refresh(peripheral)
 
-      peripheral.discoverCharacteristics(service, [PSM_UUID])
+      peripheral.discoverCharacteristics(service, [PSM_UUID, CHAT_UUID])
     })
 
     peripheral.on('characteristicsDiscover', (service, characteristics) => {
       const psm = characteristics.find((char) => same(char.uuid, PSM_UUID))
 
       if (psm === undefined) return log('psm characteristic not found')
+
+      chat = characteristics.find((char) => same(char.uuid, CHAT_UUID))
 
       peripheral.read(psm)
     })
@@ -99,11 +108,20 @@ function scan(log) {
     peripheral.on('read', (characteristic, data) => {
       const psm = data === null ? 0 : Number(Buffer.from(data).toString())
 
-      if (!psm) return log('no psm published yet')
+      if (psm && L2CAP) {
+        log(`opening channel psm ${psm}`)
+        return peripheral.openL2CAPChannel(psm)
+      }
 
-      log(`opening channel psm ${psm}`)
-      peripheral.openL2CAPChannel(psm)
+      if (chat === undefined) return log('no psm published yet')
+
+      channel = gatt.central(peripheral, chat)
+      log('gatt channel open')
+      peers.show('chat')
+      stream = talk(log, channel, peers)
     })
+
+    peripheral.on('error', (err) => log(`error ${err.code || ''} ${err.message}`))
 
     peripheral.on('channelOpen', (opened) => {
       channel = opened
@@ -241,6 +259,8 @@ function advertise(log) {
 
   screen.show('chat')
 
+  const chat = new Characteristic(CHAT_UUID, { write: true, notify: true })
+
   let added = false
   let advertising = false
   let psm = null
@@ -277,6 +297,14 @@ function advertise(log) {
     stream = talk(log, channel, screen)
   })
 
+  // A central that cannot open the channel subscribes to the chat instead.
+  server.on('subscribe', (peer, uuid) => {
+    if (stream !== null || !same(uuid, CHAT_UUID)) return
+
+    log('gatt channel open')
+    stream = talk(log, gatt.server(server, chat), screen)
+  })
+
   server.on('error', (err) => log(`error ${err.code || ''} ${err.message}`))
 
   start()
@@ -294,8 +322,8 @@ function advertise(log) {
   function start() {
     if (advertising || server.state !== 'poweredOn') return
 
-    if (!added) return server.addService(new Service(SERVICE_UUID, [psmCharacteristic()]))
-    if (psm === null) return server.publishChannel()
+    if (!added) return server.addService(new Service(SERVICE_UUID, [psmCharacteristic(), chat]))
+    if (psm === null && L2CAP) return server.publishChannel()
 
     advertising = true
 
