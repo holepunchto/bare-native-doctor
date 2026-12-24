@@ -2,6 +2,8 @@ const { useEffect, useState } = require('react')
 const { Pressable, Text, View, WebView } = require('bark')
 const styles = require('./videoconverter.style')
 
+const SUPPORTED = ['ios', 'darwin', 'win32']
+
 const BLANK = '<!doctype html><html><body style="margin:0;background:#000"></body></html>'
 
 module.exports = function videoconverter(onRestart) {
@@ -53,8 +55,8 @@ function VideoConverter({ store }) {
 
   useEffect(() => store.subscribe(setState), [store])
 
-  if (Bare.platform !== 'ios' && Bare.platform !== 'darwin') {
-    return <Text style={styles.notice}>VideoConverter is only available on iOS and macOS</Text>
+  if (!SUPPORTED.includes(Bare.platform)) {
+    return <Text style={styles.notice}>VideoConverter is not available on this platform</Text>
   }
 
   return (

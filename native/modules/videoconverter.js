@@ -16,10 +16,18 @@ const samples = {
   'sample_30s-avi.avi': () => require.asset('../../assets/videos/sample_30s-avi.avi')
 }
 
+// The video codec and its encoder; without one there is nothing to stream.
+// h264_mf refuses to run on a UI thread, so Windows encodes VP9 in software.
+const ENCODERS = {
+  ios: ['H264', 'h264_videotoolbox'],
+  darwin: ['H264', 'h264_videotoolbox'],
+  win32: ['VP9', 'libvpx-vp9']
+}
+
 let registry = null
 
 module.exports =
-  Bare.platform === 'ios' || Bare.platform === 'darwin'
+  ENCODERS[Bare.platform] !== undefined
     ? {
         name: 'VideoConverter',
         options: ['sample_30s-mkv.mkv', 'sample_30s-avi.avi'],
@@ -173,12 +181,13 @@ function registerFormats() {
 
 async function register() {
   const formatRegistry = await video.getFormatRegistry()
+  const [codec, encoder] = ENCODERS[Bare.platform]
 
   formatRegistry.register('mp4', {
     video: {
-      id: ffmpeg.constants.codecs.H264,
+      id: ffmpeg.constants.codecs[codec],
       format: ffmpeg.constants.pixelFormats.YUV420P,
-      encoder: 'h264_videotoolbox'
+      encoder
     },
     audio: {
       id: ffmpeg.constants.codecs.AAC,
